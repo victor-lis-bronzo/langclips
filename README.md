@@ -6,7 +6,7 @@
 
 **Turn any short video into English listening exercises, with AI-powered transcription, automatic clipping and offline-first practice.**
 
-[![CI](https://github.com/victor-lis-bronzo/langclips/actions/workflows/ci.yml/badge.svg)](https://github.com/victor-lis-bronzo/langclips/actions/workflows/ci.yml)
+[![CI](https://github.com/victor-lis-bronzo/langclips/actions/workflows/verify.yml/badge.svg)](https://github.com/victor-lis-bronzo/langclips/actions/workflows/verify.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![React 19](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
 ![TanStack Start](https://img.shields.io/badge/TanStack_Start-FF4154?logo=reactquery&logoColor=white)

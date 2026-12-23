@@ -1,9 +1,9 @@
 name: Backup
 
+# Só manual por enquanto: não há servidor configurado para o backup diário.
+# Como religar o agendamento: docs/deploy.md, seção "Backup".
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 * * *'
 
 permissions:
   contents: read

@@ -118,13 +118,33 @@ estável em `tag`, `confirm: yes`, e opcionalmente `skip_verify: true` para pula
 emergência. Como as imagens são publicadas por tag no GHCR (imutáveis), o rollback é apenas um novo
 `pull` + `up -d` da tag antiga — não requer rebuild.
 
+## Backup
+
+O workflow `Backup` (`.github/workflows/backup.yml`) hoje roda **só por disparo manual** (Actions →
+`Backup` → `Run workflow`). O agendamento diário foi removido porque os secrets e as variables da
+VPS não estão configurados neste repositório, e toda execução falhava no primeiro passo de SSH.
+
+Para religar o backup diário:
+
+1. Configurar os secrets `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS` e `BACKUP_PASSPHRASE` e as variables
+   `SSH_TARGET`, `VPS_APP_DIR`, `VPS_BACKUP_DIR` e `BACKUP_RETENTION_DAYS` (tabelas acima).
+2. Disparar o workflow manualmente e confirmar que ele passa.
+3. Adicionar o `schedule` de volta em `backup.yml`:
+
+   ```yaml
+   on:
+     workflow_dispatch:
+     schedule:
+       - cron: '0 6 * * *' # todo dia às 6h UTC
+   ```
+
 ## O que foi deliberadamente deixado de fora deste pipeline, e por quê
 
 - **Sem stage de migration/dry-run de banco.** O projeto não usa banco de dados relacional — a
   persistência é no cliente, via IndexedDB (decisão documentada em
   [`docs/adr/004-armazenamento-local-indexeddb.md`](./adr/004-armazenamento-local-indexeddb.md)).
-- **Backup de `.env`/Redis não é gate do release.** Roda isolado via cron diário
-  (`.github/workflows/backup.yml`), sem bloquear deploys.
+- **Backup de `.env`/Redis não é gate do release.** Roda isolado e só por disparo manual
+  (`.github/workflows/backup.yml`), sem bloquear deploys — ver seção "Backup" acima.
 - **Falha no `smoke` não dispara rollback automático.** Fica registrado aqui como ação manual do
   operador — ver seção "Como fazer rollback" acima.
 - **`api`'s `pnpm run test:e2e` não roda no `verify.yml`.** Descoberto durante a implementação deste
