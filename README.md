@@ -125,12 +125,12 @@ Interactive docs are served by Swagger at `/docs`, and the queue can be inspecte
 
 ## Engineering decisions
 
-- **Asynchronous processing with a queue.** Audio extraction, transcription and clipping are slow and CPU-heavy, so they never run inside an HTTP request. The API only enqueues a job in Redis through **BullMQ** and answers immediately with `202 Accepted`; a separate **worker** consumes the queue and reports progress, which the API relays to the browser over **SSE**. ([ADR 003](docs/adr/003-processamento-bullmq.md))
+- **Asynchronous processing with a queue.** Audio extraction, transcription and clipping are slow and CPU-heavy, so they never run inside an HTTP request. The API only enqueues a job in Redis through **BullMQ** and answers immediately with `202 Accepted`; a separate **worker** consumes the queue and reports progress, which the API relays to the browser over **SSE**. ([ADR 003](docs/adr/en/003-bullmq-processing.md))
 - **Direct-to-storage uploads with presigned URLs.** Video files never pass through the API. The front end asks for a presigned URL (valid for 5 minutes, restricted to video/audio MIME types) and uploads directly to **Cloudflare R2**, an S3-compatible bucket. This keeps the API lightweight and avoids doubling bandwidth.
-- **Offline-first with IndexedDB.** When a deck is ready, the browser downloads the clips and stores the deck, clips and exercise attempts in **IndexedDB** (via `idb`). Playback and answer checking happen locally, with no further requests. ([ADR 004](docs/adr/004-armazenamento-local-indexeddb.md))
+- **Offline-first with IndexedDB.** When a deck is ready, the browser downloads the clips and stores the deck, clips and exercise attempts in **IndexedDB** (via `idb`). Playback and answer checking happen locally, with no further requests. ([ADR 004](docs/adr/en/004-indexeddb-local-storage.md))
 - **Ephemeral server storage.** After the local save, the client acknowledges the download and the API deletes the source video and every clip from the bucket. The API also refuses new uploads once the bucket reaches a 5 GB quota.
-- **Type-safe front end.** TanStack Start + TanStack Router give compile-time checked routes and parameters, on top of Vite and React 19. ([ADR 001](docs/adr/001-frontend-tanstack-start.md))
-- **Modular back end.** NestJS with the Fastify adapter, validated DTOs and automatic OpenAPI generation. ([ADR 002](docs/adr/002-backend-nestjs.md))
+- **Type-safe front end.** TanStack Start + TanStack Router give compile-time checked routes and parameters, on top of Vite and React 19. ([ADR 001](docs/adr/en/001-tanstack-start-frontend.md))
+- **Modular back end.** NestJS with the Fastify adapter, validated DTOs and automatic OpenAPI generation. ([ADR 002](docs/adr/en/002-nestjs-backend.md))
 - **Decoupled worker.** Every processing step sits behind an interface (storage, audio extractor, transcriber, clipper, uploader, deck builder, disk cleanup) and is injected into the job, which keeps each service swappable and unit-testable in isolation.
 
 ## Tech stack
@@ -272,7 +272,7 @@ The core flow is implemented end to end and is being polished. Known issues and 
 | --- | --- |
 | Project scope (initial concept) | [docs/conceito.md](docs/conceito.md) |
 | Glossary | [docs/glossario/termos.md](docs/glossario/termos.md) |
-| Architecture Decision Records | [docs/adr](docs/adr) |
+| Architecture Decision Records | [docs/adr/en](docs/adr/en) |
 | Functional requirements | [docs/requisitos/funcionais/rf-lista.md](docs/requisitos/funcionais/rf-lista.md) |
 | Non-functional requirements | [docs/requisitos/nao-funcionais/rnf-lista.md](docs/requisitos/nao-funcionais/rnf-lista.md) |
 | Business rules | [docs/requisitos/regras/br-lista.md](docs/requisitos/regras/br-lista.md) |
